@@ -82,46 +82,4 @@ packages/
 ```
 
 ## Architecture
-
-┌──────────────────────────────────────────────────────────────────────┐
-│                           USER INTERFACE                              │
-│                     React App (Port 5173)                            │
-│  ┌──────────────┬────────────────┬─────────────────────────────┐   │
-│  │ Prompt Form  │  Prompt List   │   Insights & Results        │   │
-│  │              │  (Real-time)    │   (AI Analysis)            │   │
-│  └──────────────┴────────────────┴─────────────────────────────┘   │
-└────────────────────────────┬─────────────────────────────────────────┘
-                             │ HTTP/REST
-                             ▼
-┌──────────────────────────────────────────────────────────────────────┐
-│                          API GATEWAY                                  │
-│                    Fastify Server (Port 3001)                        │
-│  ┌─────────────────────────────────────────────────────────────┐   │
-│  │  Routes: POST /prompts, GET /prompts, GET /prompts/:id      │   │
-│  │  Validation: Zod Schemas                                    │   │
-│  │  Queue: Publishes to BullMQ                                 │   │
-│  └─────────────────────────────────────────────────────────────┘   │
-└───────────┬──────────────────────────────────┬──────────────────────┘
-            │                                  │
-            ▼                                  ▼
-┌─────────────────────┐           ┌──────────────────────┐
-│   PostgreSQL DB     │           │   Redis Queue        │
-│   (Port 5432)       │           │   (Port 6379)        │
-│                     │           │                      │
-│ Tables:             │           │ BullMQ Jobs:         │
-│ - Prompts           │◄──────────│ - prompt-processing  │
-│ - SearchResults     │           │                      │
-│ - Insights          │           └──────────┬───────────┘
-└─────────────────────┘                      │
-            ▲                                │
-            │                                ▼
-            │               ┌─────────────────────────────┐
-            │               │    WORKER SERVICE         │
-            │               │   (Background Processor)    │
-            │               │                            │
-            └───────────────┤  1. Consumes Queue Jobs    │
-                           │  2. Calls External APIs:   │
-                           │     - Serper (Search)      │
-                           │     - OpenAI (Analysis)    │
-                           │  3. Saves Results to DB    │
-                           └─────────────────────────────┘
+![Arrakis Spice Architecture](./assets/arrakis_architecture.png)
