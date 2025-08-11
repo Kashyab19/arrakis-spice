@@ -1,0 +1,24 @@
+{
+    "compilerOptions": {
+      "target": "ES2022", //Modern features like top-level await
+      "module": "commonjs",
+      "lib": ["ES2022"],
+      "strict": true, //Catch more bugs at compile time
+      "esModuleInterop": true,
+      "skipLibCheck": true,
+      "forceConsistentCasingInFileNames": true,
+      "resolveJsonModule": true,
+      "declaration": true,
+      "declarationMap": true,
+      "sourceMap": true, //Debugging support
+      "noUnusedLocals": true,
+      "noUnusedParameters": true,
+      "noImplicitReturns": true,
+      "noFallthroughCasesInSwitch": true,
+      "moduleResolution": "node",
+      "allowSyntheticDefaultImports": true,
+      "experimentalDecorators": true,
+      "emitDecoratorMetadata": true
+    },
+    "exclude": ["node_modules", "dist", "build"]
+  }

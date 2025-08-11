@@ -1,0 +1,43 @@
+{
+  "name": "arrakis-spice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Signal detection system for consumer brands",
+  "scripts": {
+    "dev": "concurrently -n \"API,WORKER,WEB\" -c \"blue,green,magenta\" \"pnpm run dev:api\" \"pnpm run dev:worker\" \"pnpm run dev:web\"",
+    "dev:api": "cd packages/api && pnpm run dev",
+    "dev:worker": "cd packages/worker && pnpm run dev",
+    "dev:web": "cd packages/web && pnpm run dev",
+    "dev:services": "cd docker && docker-compose up -d",
+    "dev:all": "pnpm run dev:services && pnpm run dev",
+    "build": "pnpm run build:shared && pnpm run build:api && pnpm run build:worker && pnpm run build:web",
+    "build:shared": "cd packages/shared && pnpm run build",
+    "build:api": "cd packages/api && pnpm run build",
+    "build:worker": "cd packages/worker && pnpm run build",
+    "build:web": "cd packages/web && pnpm run build",
+    "start": "concurrently -n \"API,WORKER\" -c \"blue,green\" \"pnpm run start:api\" \"pnpm run start:worker\"",
+    "start:api": "cd packages/api && pnpm run start",
+    "start:worker": "cd packages/worker && pnpm run start",
+    "preview:web": "cd packages/web && pnpm run preview",
+    "clean": "pnpm run -r clean && cd docker && docker-compose down -v",
+    "typecheck": "pnpm run -r typecheck",
+    "test": "pnpm run -r test",
+    "stop": "cd docker && docker-compose down",
+    "logs": "cd docker && docker-compose logs -f",
+    "status": "cd docker && docker-compose ps",
+    "prisma:studio": "cd packages/shared && pnpm run prisma:studio"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.4",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  }
+}
