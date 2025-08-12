@@ -8,7 +8,7 @@ A simple guide to clone, set up, and run the app locally.
 
 ### 1) Clone
 - GitHub or your fork:
-  - `git clone <repo-to-be-updated-after-first-commit>`
+  - `git clone https://github.com/Kashyab19/arrakis-spice`
   - `cd arrakis-spice`
 
 ### 2) Create .env (repo root)
